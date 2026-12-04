@@ -1,0 +1,27 @@
+[
+  {
+    "query": "What must happen before a recipient-facing action?",
+    "expected_source": "n8n_training",
+    "k": 5
+  },
+  {
+    "query": "What are the five R fields in a review contract?",
+    "expected_source": "five_r",
+    "k": 5
+  },
+  {
+    "query": "Is search ranking a factual confidence score?",
+    "expected_source": "retrieval_rules",
+    "k": 5
+  },
+  {
+    "query": "refund policy for enterprise clients",
+    "expected_source": null,
+    "k": 5
+  },
+  {
+    "query": "weather forecast for Mars colonies",
+    "expected_source": null,
+    "k": 5
+  }
+]

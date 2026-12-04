@@ -10,10 +10,12 @@ Each pack must:
 4. Appear in `/PACK_MANIFEST.json` with a SHA-256 once populated.
 5. Use synthetic or teaching fixtures only unless the Captain authorises otherwise.
 
-| Pack | Role | Status |
-| --- | --- | --- |
-| [`solve-saap`](solve-saap/) | Method: SOLVE sensemaking classroom | Stub — awaiting G2 |
-| [`connected-practice`](connected-practice/) | Decision demo: reconcile → attest → decide | Stub — awaiting G2 |
-| [`grounded-pilot`](grounded-pilot/) | Captain training: offline 5R review | Stub — awaiting G2 |
+| Pack | Role | Status | Run |
+| --- | --- | --- | --- |
+| [`connected-practice`](connected-practice/) | Decision demo: reconcile → attest → decide | Populated · TEACHING_GO | Open `index.html` |
+| [`solve-saap`](solve-saap/) | Method: SOLVE sensemaking classroom | Populated · TEACHING_GO | Follow `FACILITATOR.md` |
+| [`grounded-pilot`](grounded-pilot/) | Captain training: offline 5R review | Populated · TEACHING_GO / estate HOLD | `python pilot.py index` |
 
-Do not add a fourth pack until one of the first three has a ratified checksum and an exit test in CI or a documented manual protocol.
+Population order (P2): connected-practice → solve-saap → grounded-pilot.
+
+Do not add a fourth pack until founder-effort logging (G6) shows curation remains sustainable.

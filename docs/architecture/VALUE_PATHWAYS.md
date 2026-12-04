@@ -1,8 +1,8 @@
 # Value pathways — implementable next moves
 
-**Status:** Recommendation for Captain deliberation  
+**Status:** P1→P2 sequential pathway **in execution** (Captain go-ahead 4 December 2026)  
 **Date:** 4 December 2026 (Asia/Singapore)  
-**Depends on:** `REPO_VISION.md` (Option D), `CAPTAIN_GATE.md` (G1–G8), ADR-000  
+**Depends on:** `REPO_VISION.md` (Option D), `CAPTAIN_GATE.md` (G1–G8 adopted), ADR-000 accepted  
 **Rule:** Preparation is not approval. Pack PASS is not estate PASS.
 
 ## 1. Intentionality by design
