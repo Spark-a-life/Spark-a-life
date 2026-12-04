@@ -15,7 +15,7 @@ Statistical or implementation signals never become Expert Truth. A named Captain
 | Stage | Pack | What you can do offline |
 | --- | --- | --- |
 | **Method** | `packs/solve-saap` | Run SOLVE sensemaking: separate facts from hypotheses; compare process-only vs AI; design a small test |
-| **Decision demo** | `packs/connected-practice` | Reconcile synthetic evidence → attest → Advance / Hold / Escalate with a downloadable handoff |
+| **Decision demo** | `packs/connected-practice` | Canvas + local n8n Gate (Wait/webhook) → attest → Advance / Hold / Escalate; teaching only |
 | **Captain training** | `packs/grounded-pilot` | Index approved sources, draft a 5R review, practice human approval without live side effects |
 
 Domain cases (fine dining inquiry, SME analytics coaching, and others) are **overlays** on this spine. They do not create parallel authority systems.
