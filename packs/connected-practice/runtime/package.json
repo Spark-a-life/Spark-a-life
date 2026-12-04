@@ -1,0 +1,28 @@
+{
+  "name": "@spark-a-life/connected-practice-n8n-runtime",
+  "version": "0.3.1",
+  "private": true,
+  "description": "Local n8n runtime for Connected Practice (teaching Gate workflow). Not an estate Action Gateway.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "postinstall": "node ./scripts/rebuild-native.mjs",
+    "rebuild-native": "node ./scripts/rebuild-native.mjs",
+    "start": "node ./scripts/start-n8n.mjs",
+    "bridge": "node ./scripts/bridge-server.mjs",
+    "import-workflow": "node ./scripts/import-workflow.mjs",
+    "doctor": "node ./scripts/doctor.mjs",
+    "login-help": "node ./scripts/login-help.mjs",
+    "ensure-users": "node ./scripts/ensure-users.mjs",
+    "reset-local": "node ./scripts/reset-local.mjs",
+    "execute-local": "node ./scripts/local-engine.mjs",
+    "smoke": "node ./scripts/smoke.mjs",
+    "gate-e2e": "node ./scripts/gate-e2e.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "n8n": "2.50.6"
+  }
+}

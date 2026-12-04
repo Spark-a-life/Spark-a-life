@@ -1,0 +1,24 @@
+{
+  "routine": {
+    "key": "routine",
+    "name": "Routine week",
+    "briefingEdition": "EAA-W42-v1",
+    "ledgerEdition": "EAA-W42-v1",
+    "channels": [
+      { "name": "Direct", "priorWeek": 50, "briefing": 54, "ledger": 54 },
+      { "name": "Partner", "priorWeek": 30, "briefing": 31, "ledger": 31 },
+      { "name": "Online", "priorWeek": 20, "briefing": 21, "ledger": 21 }
+    ]
+  },
+  "offset": {
+    "key": "offset",
+    "name": "Offsetting channel differences",
+    "briefingEdition": "EAA-W42-v1",
+    "ledgerEdition": "EAA-W42-v1",
+    "channels": [
+      { "name": "Direct", "priorWeek": 50, "briefing": 54, "ledger": 56 },
+      { "name": "Partner", "priorWeek": 30, "briefing": 31, "ledger": 29 },
+      { "name": "Online", "priorWeek": 20, "briefing": 21, "ledger": 21 }
+    ]
+  }
+}
