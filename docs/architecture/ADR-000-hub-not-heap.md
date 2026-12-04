@@ -1,8 +1,8 @@
 # ADR-000: Public hub is not an estate heap
 
-- Status: Proposed
-- Date: 2026-11-14
-- Decider: Human Captain (pending)
+- Status: Accepted
+- Date: 2026-11-14 (proposed); 2026-12-04 (accepted with P1→P2 go-ahead)
+- Decider: Human Captain
 
 ## Context
 
