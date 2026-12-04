@@ -29,7 +29,7 @@ Domain cases (fine dining inquiry, SME analytics coaching, and others) are **ove
 | **AIOS sibling (planned)** | Opportunity-evaluation kernel: four layers + governed action lifecycle (docs/schemas until implemented) |
 | **Private estate** | Authoritative witness, identity, client corpora — never mirrored here |
 
-See [`docs/architecture/REPO_VISION.md`](docs/architecture/REPO_VISION.md) for the full deliberation and [`docs/architecture/CAPTAIN_GATE.md`](docs/architecture/CAPTAIN_GATE.md) for held decisions.
+See [`docs/architecture/REPO_VISION.md`](docs/architecture/REPO_VISION.md) for the full deliberation, [`docs/architecture/VALUE_PATHWAYS.md`](docs/architecture/VALUE_PATHWAYS.md) for ranked next moves, and [`docs/architecture/CAPTAIN_GATE.md`](docs/architecture/CAPTAIN_GATE.md) for held decisions.
 
 ## Design principles
 

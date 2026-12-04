@@ -1,7 +1,8 @@
 # Captain Gate — held decisions for the public hub
 
 **Decision state:** HELD pending Human Captain ratification  
-**Preparation is not approval.**
+**Preparation is not approval.**  
+**Pathway recommendation:** see [`VALUE_PATHWAYS.md`](VALUE_PATHWAYS.md) — adopt **P1 → P2** (Credibility Spine, then Portable Practice) unless Identity intent is amended here.
 
 Fill the **Captain decision** column. Options are recommend / amend / reject.
 
