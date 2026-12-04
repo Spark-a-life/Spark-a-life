@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hub": "Spark-a-life/Spark-a-life",
-  "revision": "2026-12-04",
+  "revision": "2026-12-04-n8n-canvas",
   "status": "M1_PACKS_POPULATED",
   "pathway": "P1_CREDIBILITY_THEN_P2_PORTABLE_PRACTICE",
   "doctrine": "AI proposes. Evidence informs. Captains verify. Humans decide.",
@@ -12,10 +12,11 @@
       "role": "decision_demo",
       "runtime": "static HTML + JSON fixtures",
       "populationStatus": "populated",
-      "version": "hub-0.2.0",
-      "sha256": "8cdbd0dd6fc3b68a2bd2973232631699efd83a0b28981957741d4e80cc1c82aa",
+      "version": "hub-0.2.1",
+      "sha256": "30b51ce88ad3f6e5d7fd8a54d7c82b490c9f4bc3b7b45c01fe82e0a9609a9f9f",
       "admission": "TEACHING_GO",
-      "sequence": "B2"
+      "sequence": "B2",
+      "notes": "n8n-like canvas shell; teaching only; not an n8n runtime"
     },
     {
       "id": "solve-saap",
