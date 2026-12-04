@@ -26,13 +26,24 @@ open index.html
 # or: python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
+## Download for your machine
+
+Portable zip (no `node_modules`, no private `.env`):
+
+- [`downloads/connected-practice-local-n8n.zip`](downloads/connected-practice-local-n8n.zip)
+- Setup notes: [`downloads/RUN-ON-LOCAL-N8N.md`](downloads/RUN-ON-LOCAL-N8N.md)
+
+On GitHub: open that zip file → **Download raw file**. Or import only the Gate workflow into an n8n you already run:
+
+- [`runtime/workflows/connected-practice.json`](runtime/workflows/connected-practice.json)
+
 ## Full local n8n
 
 ```sh
 cd runtime
 npm install
 npm run start          # http://127.0.0.1:5678 on YOUR machine
-npm run login-help     # teaching email/password for the local UI
+npm run login-help     # probe configured local accounts
 npm run import-workflow
 npm run smoke          # headless Gate checks
 npm run bridge         # http://127.0.0.1:5680 API for the canvas
