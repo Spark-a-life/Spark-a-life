@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "hub": "Spark-a-life/Spark-a-life",
+  "revision": "2026-12-04",
+  "status": "M1_PACKS_POPULATED",
+  "pathway": "P1_CREDIBILITY_THEN_P2_PORTABLE_PRACTICE",
+  "doctrine": "AI proposes. Evidence informs. Captains verify. Humans decide.",
+  "packs": [
+    {
+      "id": "connected-practice",
+      "path": "packs/connected-practice",
+      "role": "decision_demo",
+      "runtime": "static HTML + JSON fixtures",
+      "populationStatus": "populated",
+      "version": "hub-0.2.0",
+      "sha256": "8cdbd0dd6fc3b68a2bd2973232631699efd83a0b28981957741d4e80cc1c82aa",
+      "admission": "TEACHING_GO",
+      "sequence": "B2"
+    },
+    {
+      "id": "solve-saap",
+      "path": "packs/solve-saap",
+      "role": "method",
+      "runtime": "markdown + any chat, or paper",
+      "populationStatus": "populated",
+      "version": "hub-0.2.0",
+      "sha256": "02aa63535aa6e034e7c2af9c8b6aa70f6eab1b845c671cf51b5e57e03afaff64",
+      "admission": "TEACHING_GO",
+      "sequence": "B1"
+    },
+    {
+      "id": "grounded-pilot",
+      "path": "packs/grounded-pilot",
+      "role": "captain_training",
+      "runtime": "Python 3.10+ stdlib + SQLite FTS5",
+      "populationStatus": "populated",
+      "version": "hub-0.2.0",
+      "sha256": "84e003440c3d4eaf51be6801b2a12bfc803631a6c913a76b9808985bd959326f",
+      "admission": "TEACHING_GO_ESTATE_HOLD",
+      "sequence": "B3",
+      "estateNote": "Teaching fixture only. Do not import review chains into wisegen-witness."
+    }
+  ],
+  "siblings": {
+    "aios": "planned \u2014 decision kernel docs/schemas",
+    "wisegenModules": "planned \u2014 one repo per publishable module after RELEASE_GATE",
+    "privateEstate": "never mirrored in this hub"
+  },
+  "exitTests": {
+    "connectedPractice": "Offset scenario blocks Advance; Hold produces handoff",
+    "solveSaap": "Facilitator can run 35-minute Round 1/2 without API keys",
+    "groundedPilot": "python pilot.py evaluate and unittest discover pass; negative queries abstain"
+  }
+}

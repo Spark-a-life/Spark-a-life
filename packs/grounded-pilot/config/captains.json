@@ -1,0 +1,11 @@
+{
+  "reviewers": [
+    {
+      "id": "demo-captain",
+      "display_name": "Training-only Captain candidate",
+      "identity_proof": "NONE_DEMO_ONLY",
+      "may_self_approve": false
+    }
+  ],
+  "note": "Demo registry only. Does not authenticate humans or authorise production actions."
+}
