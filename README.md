@@ -40,20 +40,20 @@ See [`docs/architecture/REPO_VISION.md`](docs/architecture/REPO_VISION.md) for t
 5. **Contracts over frameworks** — schemas and ADRs outlive vendors and harnesses.
 6. **Admit, do not fork authority** — teaching review chains never become estate witness truth.
 
-## Quick start (when packs are populated)
+## Quick start
 
 ```sh
-# Method classroom (any chat or paper)
-open packs/solve-saap/README.md
-
-# Connected Practice browser demo
+# 1) Connected Practice browser demo (P2 first pack)
 open packs/connected-practice/index.html
 
-# Grounded Pilot offline CLI (Python 3.10+, SQLite FTS5)
-cd packs/grounded-pilot && python pilot.py index && python pilot.py check
+# 2) Method classroom (any chat or paper)
+open packs/solve-saap/FACILITATOR.md
+
+# 3) Grounded Pilot offline CLI (Python 3.10+, SQLite FTS5) — teaching only
+cd packs/grounded-pilot && python pilot.py index && python pilot.py evaluate && python pilot.py check
 ```
 
-Until pack directories are filled from ratified sources, treat this hub as **architecture + profile only**.
+Pack versions and SHA-256 pins: [`PACK_MANIFEST.json`](PACK_MANIFEST.json).
 
 ## Honest limits
 
