@@ -8,112 +8,443 @@
     :root {
       color-scheme: light;
       --ink: #142c26;
-      --muted: #415c53;
-      --paper: #f4f4eb;
-      --card: #fffefa;
-      --line: #ccd6ca;
+      --muted: #4a635a;
+      --paper: #eef1ec;
+      --canvas: #e7ebe5;
+      --node: #fffcf7;
+      --line: #b7c4bb;
       --accent: #0d614d;
+      --accent-soft: #d7ebe3;
       --warn: #a14817;
+      --warn-soft: #f6e7dc;
+      --ok: #1f6b45;
+      --trigger: #0b6e99;
+      --process: #0d614d;
+      --gate: #9a5b12;
+      --output: #5a4578;
+      --edge: #7f9288;
+      --ui: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      --display: "Iowan Old Style", Palatino, Georgia, serif;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 Georgia, "Times New Roman", serif; }
-    header, main { width: min(72rem, 100% - 2rem); margin: auto; }
-    header { padding: 2.5rem 0 1rem; }
-    h1 { font: normal clamp(2rem, 5vw, 3.4rem)/1.1 "Iowan Old Style", Palatino, Georgia, serif; letter-spacing: -0.03em; margin: 0.2rem 0; }
-    h2 { font-size: 1.2rem; margin: 0 0 0.6rem; }
-    .eyebrow { color: var(--accent); font: 700 0.72rem/1 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
-    .intro { max-width: 40rem; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 2.5rem; }
-    section { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.1rem 1.2rem; }
-    label { display: block; margin: 0.7rem 0 0.25rem; font: 650 0.95rem/1.3 system-ui, sans-serif; }
-    input, select, textarea, button { font: inherit; }
-    input, select, textarea { width: 100%; border: 1px solid #80978b; border-radius: 0.35rem; background: #fff; padding: 0.5rem 0.65rem; color: var(--ink); }
-    textarea { min-height: 4.5rem; resize: vertical; }
-    button { padding: 0.55rem 0.85rem; border: 1px solid var(--accent); border-radius: 0.35rem; background: var(--accent); color: #fff; cursor: pointer; font-family: system-ui, sans-serif; }
-    button.secondary { background: transparent; color: var(--accent); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font: 15px/1.45 var(--ui);
+      background:
+        radial-gradient(circle at 12% 0%, #f7faf6 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, #e4eee8 0%, transparent 36%),
+        var(--paper);
+    }
+    .shell {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 252, 247, 0.92);
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: grid; gap: 0.15rem; }
+    .eyebrow {
+      color: var(--accent);
+      font: 700 0.68rem/1 var(--ui);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font: 600 1.35rem/1.15 var(--display);
+      letter-spacing: -0.02em;
+    }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 650;
+    }
+    .pill[data-tone="ok"] { border-color: #9fcbb3; background: #eef8f1; color: var(--ok); }
+    .pill[data-tone="warn"] { border-color: #e0b48f; background: var(--warn-soft); color: var(--warn); }
+    button {
+      appearance: none;
+      border: 1px solid var(--accent);
+      border-radius: 0.4rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.48rem 0.8rem;
+      font: 650 0.88rem/1.2 var(--ui);
+      cursor: pointer;
+    }
+    button.secondary { background: #fff; color: var(--accent); }
+    button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
     button:disabled { opacity: 0.45; cursor: default; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
-    .check { display: flex; gap: 0.55rem; align-items: baseline; margin: 0.8rem 0; font-family: system-ui, sans-serif; font-size: 0.92rem; }
-    table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; text-align: left; font-family: system-ui, sans-serif; font-size: 0.92rem; }
-    th, td { padding: 0.35rem 0.45rem; border-bottom: 1px solid var(--line); }
-    .result { font: 700 1rem/1.3 system-ui, sans-serif; margin: 0.6rem 0; }
-    .callout { border-left: 3px solid var(--accent); padding: 0.55rem 0.8rem; background: #edf3ec; margin-top: 0.8rem; font-family: system-ui, sans-serif; font-size: 0.92rem; }
-    .callout[data-blocked="true"] { border-color: var(--warn); background: #f8eee4; }
-    #pack, #handoff { min-height: 8rem; font-family: ui-monospace, monospace; font-size: 0.84rem; }
-    .help { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.88rem; }
-    footer { width: min(72rem, 100% - 2rem); margin: 0 auto 2.5rem; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.82rem; }
-    @media (max-width: 48rem) { .grid { grid-template-columns: 1fr; } }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(24rem, 100%);
+      min-height: 0;
+    }
+    .canvas-wrap {
+      position: relative;
+      overflow: auto;
+      background:
+        radial-gradient(circle, #c5d0c8 1px, transparent 1.2px) 0 0 / 18px 18px,
+        linear-gradient(180deg, #edf2ee, var(--canvas));
+      border-right: 1px solid var(--line);
+    }
+    .canvas {
+      position: relative;
+      width: max(920px, 100%);
+      min-height: 560px;
+      padding: 2.5rem 2rem 3rem;
+    }
+    .edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .edge {
+      fill: none;
+      stroke: var(--edge);
+      stroke-width: 2.25;
+      stroke-linecap: round;
+    }
+    .edge.active { stroke: var(--accent); stroke-dasharray: 6 6; animation: dash 0.7s linear infinite; }
+    .edge.blocked { stroke: var(--warn); }
+    .edge.done { stroke: var(--ok); }
+    @keyframes dash { to { stroke-dashoffset: -24; } }
+    .flow {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(11.5rem, 13.5rem));
+      gap: 2.75rem;
+      justify-content: center;
+      align-items: start;
+      padding-top: 4.5rem;
+    }
+    .node {
+      position: relative;
+      background: var(--node);
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      box-shadow: 0 1px 0 rgba(20, 44, 38, 0.04);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      overflow: hidden;
+    }
+    .node:hover { transform: translateY(-1px); }
+    .node[data-active="true"] {
+      border-color: var(--accent);
+      outline: 2px solid color-mix(in srgb, var(--accent) 28%, white);
+    }
+    .node[data-state="running"] { border-color: var(--accent); }
+    .node[data-state="done"] { border-color: #8fbfa4; }
+    .node[data-state="blocked"] { border-color: #d4a07a; }
+    .node-rail {
+      height: 0.28rem;
+      background: var(--process);
+    }
+    .node[data-kind="trigger"] .node-rail { background: var(--trigger); }
+    .node[data-kind="process"] .node-rail { background: var(--process); }
+    .node[data-kind="gate"] .node-rail { background: var(--gate); }
+    .node[data-kind="output"] .node-rail { background: var(--output); }
+    .node-body { padding: 0.75rem 0.8rem 0.85rem; }
+    .node-kind {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .node-title {
+      margin: 0.35rem 0 0.25rem;
+      font: 650 1rem/1.2 var(--display);
+    }
+    .node-desc { margin: 0; color: var(--muted); font-size: 0.82rem; }
+    .node-status {
+      margin-top: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 999px;
+      background: #eef2ef;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .node[data-state="done"] .node-status { background: #e8f5ee; color: var(--ok); }
+    .node[data-state="blocked"] .node-status { background: var(--warn-soft); color: var(--warn); }
+    .node[data-state="running"] .node-status { background: var(--accent-soft); color: var(--accent); }
+    .port {
+      position: absolute;
+      top: 50%;
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: var(--edge);
+      transform: translateY(-50%);
+    }
+    .port.in { left: -0.38rem; }
+    .port.out { right: -0.38rem; }
+    .inspector {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 0;
+      background: #fffcf7;
+    }
+    .inspector-head {
+      padding: 0.95rem 1rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .inspector-head h2 {
+      margin: 0.2rem 0 0;
+      font: 600 1.15rem/1.2 var(--display);
+    }
+    .inspector-body {
+      overflow: auto;
+      padding: 0.85rem 1rem 1.2rem;
+    }
+    .inspector-foot {
+      border-top: 1px solid var(--line);
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      background: #f8faf7;
+    }
+    .panel { display: none; }
+    .panel[data-open="true"] { display: block; }
+    label {
+      display: block;
+      margin: 0.75rem 0 0.28rem;
+      font: 650 0.84rem/1.2 var(--ui);
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #80978b;
+      border-radius: 0.4rem;
+      background: #fff;
+      color: var(--ink);
+      padding: 0.5rem 0.65rem;
+      font: 0.92rem/1.35 var(--ui);
+    }
+    textarea { min-height: 5rem; resize: vertical; }
+    #pack, #handoff { min-height: 7rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.45rem 0;
+      font-size: 0.84rem;
+    }
+    th, td { text-align: left; padding: 0.35rem 0.4rem; border-bottom: 1px solid var(--line); }
+    .help { color: var(--muted); font-size: 0.84rem; margin: 0.45rem 0; }
+    .check {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      margin: 0.85rem 0;
+      font-size: 0.9rem;
+    }
+    .check input { width: auto; margin-top: 0.2rem; }
+    .check label { margin: 0; font-weight: 500; }
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 0.55rem 0.7rem;
+      margin: 0.7rem 0;
+      font-size: 0.86rem;
+    }
+    .callout[data-blocked="true"] {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+    }
+    .result { font-weight: 750; margin: 0.55rem 0; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.9rem;
+      margin-top: 0.55rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .swatch {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 0.15rem;
+    }
+    .bottombar {
+      border-top: 1px solid var(--line);
+      padding: 0.65rem 1.1rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      background: rgba(255, 252, 247, 0.9);
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .canvas-wrap { border-right: 0; border-bottom: 1px solid var(--line); min-height: 22rem; }
+      .flow { gap: 1.2rem; grid-template-columns: repeat(2, minmax(10rem, 1fr)); padding-top: 2rem; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p class="eyebrow">Spark-a-life portable pack · teaching only</p>
-    <h1>Connected Practice</h1>
-    <p class="intro">Reconcile synthetic evidence, attest as decision owner, then Advance, Hold, or Escalate. Browser checks are Implementation Truth. Your attestation is Expert Truth. Nothing here authorises external send.</p>
-  </header>
-  <main class="grid">
-    <section>
-      <h2>01 / Frame</h2>
-      <label for="scenario">Scenario</label>
-      <select id="scenario">
-        <option value="routine">Routine week · matched evidence</option>
-        <option value="offset">Exception · matching totals, different channels</option>
-      </select>
-      <p class="help" id="scenarioHelp">Data owner certifies the ledger. The workbench reconciles the briefing. The practice owner decides. The next reviewer receives the handoff.</p>
-      <label for="question">Decision question</label>
-      <input id="question" value="Should the weekly sales briefing enter the internal review queue?">
-    </section>
-    <section>
-      <h2>02 / Reconcile</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Channel</th><th>Prior week</th><th>Briefing</th><th>Ledger</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <p class="eyebrow">Spark-a-life portable pack · teaching only</p>
+        <h1>Connected Practice</h1>
       </div>
-      <div class="actions">
-        <button type="button" id="runChecks">Run checks</button>
-        <button type="button" id="reset" class="secondary">Reset</button>
+      <div class="top-actions">
+        <span class="pill" id="execPill" data-tone="warn">Workflow idle</span>
+        <button type="button" class="secondary" id="reset">Reset</button>
+        <button type="button" id="executeFlow">Execute workflow</button>
       </div>
-      <p class="help" id="checkSummary">Checks are ready to run against the displayed synthetic fixtures.</p>
-    </section>
-    <section>
-      <h2>03 / Verify</h2>
-      <p class="help">Advance requires matching source editions and channel totals. A week-over-week ledger change of 25% or more triggers capacity review even when the briefing reconciles. Offset channels must Hold even if totals match.</p>
-      <label for="owner">Decision owner</label>
-      <input id="owner" placeholder="Practice owner">
-      <div class="check">
-        <input type="checkbox" id="attested">
-        <label for="attested" style="margin:0">I reviewed the displayed evidence and checks for this scenario.</label>
+    </header>
+
+    <div class="workspace">
+      <div class="canvas-wrap">
+        <div class="canvas" id="canvas">
+          <svg class="edges" id="edges" aria-hidden="true"></svg>
+          <div class="flow" id="flow">
+            <article class="node" data-node="frame" data-kind="trigger" data-state="idle" data-active="true" tabindex="0">
+              <div class="node-rail"></div>
+              <span class="port out" data-port="frame-out"></span>
+              <div class="node-body">
+                <div class="node-kind"><span>Trigger</span><span>01</span></div>
+                <h3 class="node-title">Frame</h3>
+                <p class="node-desc">Scenario + decision question</p>
+                <div class="node-status" data-status>Idle</div>
+              </div>
+            </article>
+            <article class="node" data-node="reconcile" data-kind="process" data-state="idle" tabindex="0">
+              <div class="node-rail"></div>
+              <span class="port in" data-port="reconcile-in"></span>
+              <span class="port out" data-port="reconcile-out"></span>
+              <div class="node-body">
+                <div class="node-kind"><span>Process</span><span>02</span></div>
+                <h3 class="node-title">Reconcile</h3>
+                <p class="node-desc">Implementation Truth checks</p>
+                <div class="node-status" data-status>Waiting</div>
+              </div>
+            </article>
+            <article class="node" data-node="verify" data-kind="gate" data-state="idle" tabindex="0">
+              <div class="node-rail"></div>
+              <span class="port in" data-port="verify-in"></span>
+              <span class="port out" data-port="verify-out"></span>
+              <div class="node-body">
+                <div class="node-kind"><span>Captain Gate</span><span>03</span></div>
+                <h3 class="node-title">Verify</h3>
+                <p class="node-desc">Human attestation required</p>
+                <div class="node-status" data-status>Waiting</div>
+              </div>
+            </article>
+            <article class="node" data-node="decide" data-kind="output" data-state="idle" tabindex="0">
+              <div class="node-rail"></div>
+              <span class="port in" data-port="decide-in"></span>
+              <div class="node-body">
+                <div class="node-kind"><span>Output</span><span>04</span></div>
+                <h3 class="node-title">Decide</h3>
+                <p class="node-desc">Advance / Hold / Escalate</p>
+                <div class="node-status" data-status>Waiting</div>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
-      <label for="rationale">Decision rationale</label>
-      <textarea id="rationale" placeholder="Why Advance, Hold, or Escalate?"></textarea>
-    </section>
-    <section>
-      <h2>04 / Decide</h2>
-      <label for="decision">Decision</label>
-      <select id="decision" disabled>
-        <option value="">Choose a decision</option>
-        <option value="advance">Advance to internal review</option>
-        <option value="hold">Hold for correction</option>
-        <option value="escalate">Escalate for review</option>
-      </select>
-      <div class="actions">
-        <button type="button" id="makeHandoff" disabled>Prepare handoff</button>
-        <button type="button" id="downloadJson" class="secondary" disabled>Download JSON</button>
-        <button type="button" id="downloadText" class="secondary" disabled>Download handoff</button>
-      </div>
-      <div class="callout" id="gate" data-blocked="true">Run and review the checks to begin.</div>
-      <p class="result" id="decisionLabel"></p>
-      <label for="handoff">Handoff preview</label>
-      <textarea id="handoff" readonly></textarea>
-      <label for="pack">JSON record</label>
-      <textarea id="pack" readonly></textarea>
-    </section>
-  </main>
-  <footer>
-    <p>Truth boundary: reconciliation ≠ approval. External follow-up stays pending with the assigned human. Fixtures are synthetic. Continue if Advance needs matched editions and Hold fires on channel offsets. Revise if UI invites auto-dispatch. Stop if real ledger or personal data is loaded.</p>
-  </footer>
+
+      <aside class="inspector" aria-label="Node inspector">
+        <div class="inspector-head">
+          <p class="eyebrow" id="inspectorKind">Trigger node</p>
+          <h2 id="inspectorTitle">Frame</h2>
+          <div class="legend">
+            <span><i class="swatch" style="background:var(--trigger)"></i>Trigger</span>
+            <span><i class="swatch" style="background:var(--process)"></i>Process</span>
+            <span><i class="swatch" style="background:var(--gate)"></i>Gate</span>
+            <span><i class="swatch" style="background:var(--output)"></i>Output</span>
+          </div>
+        </div>
+        <div class="inspector-body">
+          <div class="panel" data-panel="frame" data-open="true">
+            <p class="help">Sets the synthetic case. No external systems are contacted.</p>
+            <label for="scenario">Scenario</label>
+            <select id="scenario">
+              <option value="routine">Routine week · matched evidence</option>
+              <option value="offset">Exception · matching totals, different channels</option>
+            </select>
+            <p class="help" id="scenarioHelp">Data owner certifies the ledger. The workbench reconciles the briefing. The practice owner decides.</p>
+            <label for="question">Decision question</label>
+            <input id="question" value="Should the weekly sales briefing enter the internal review queue?">
+          </div>
+
+          <div class="panel" data-panel="reconcile">
+            <p class="help">Deterministic reconciliation only — Implementation Truth, not approval.</p>
+            <table>
+              <thead><tr><th>Channel</th><th>Prior</th><th>Briefing</th><th>Ledger</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div class="top-actions" style="margin-top:0.6rem">
+              <button type="button" id="runChecks">Run checks</button>
+            </div>
+            <p class="help" id="checkSummary">Checks are ready to run against the displayed synthetic fixtures.</p>
+          </div>
+
+          <div class="panel" data-panel="verify">
+            <p class="help">Advance needs matching editions and channel totals. Offset channels must Hold even if totals match. Capacity review triggers at ≥25% week-over-week ledger change.</p>
+            <label for="owner">Decision owner</label>
+            <input id="owner" placeholder="Practice owner">
+            <div class="check">
+              <input type="checkbox" id="attested">
+              <label for="attested">I reviewed the displayed evidence and checks for this scenario.</label>
+            </div>
+            <label for="rationale">Decision rationale</label>
+            <textarea id="rationale" placeholder="Why Advance, Hold, or Escalate?"></textarea>
+          </div>
+
+          <div class="panel" data-panel="decide">
+            <label for="decision">Decision</label>
+            <select id="decision" disabled>
+              <option value="">Choose a decision</option>
+              <option value="advance">Advance to internal review</option>
+              <option value="hold">Hold for correction</option>
+              <option value="escalate">Escalate for review</option>
+            </select>
+            <div class="callout" id="gate" data-blocked="true">Select Verify, attest, then choose a decision.</div>
+            <p class="result" id="decisionLabel"></p>
+            <label for="handoff">Handoff preview</label>
+            <textarea id="handoff" readonly></textarea>
+            <label for="pack">JSON record</label>
+            <textarea id="pack" readonly></textarea>
+          </div>
+        </div>
+        <div class="inspector-foot">
+          <button type="button" id="makeHandoff" disabled>Prepare handoff</button>
+          <button type="button" class="secondary" id="downloadJson" disabled>Download JSON</button>
+          <button type="button" class="secondary" id="downloadText" disabled>Download handoff</button>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="bottombar">
+      Truth boundary: reconciliation ≠ approval. External follow-up stays pending with the assigned human. Fixtures are synthetic. n8n-like canvas is a teaching shell only — not an n8n runtime and not authorised for live side effects.
+    </footer>
+  </div>
+
   <script>
     const FIXTURES = {
       routine: {
@@ -140,14 +471,83 @@
       }
     };
 
+    const NODE_META = {
+      frame: { kind: "Trigger node", title: "Frame" },
+      reconcile: { kind: "Process node", title: "Reconcile" },
+      verify: { kind: "Captain Gate node", title: "Verify" },
+      decide: { kind: "Output node", title: "Decide" }
+    };
+
     const CAPACITY = 25;
+    const EDGE_PAIRS = [
+      ["frame-out", "reconcile-in"],
+      ["reconcile-out", "verify-in"],
+      ["verify-out", "decide-in"]
+    ];
+
     let checks = null;
     let record = null;
+    let activeNode = "frame";
+    let edgeState = ["idle", "idle", "idle"];
 
     const $ = (id) => document.getElementById(id);
 
     function fixture() {
       return FIXTURES[$("scenario").value];
+    }
+
+    function setNodeState(id, state, label) {
+      const node = document.querySelector(`[data-node="${id}"]`);
+      if (!node) return;
+      node.dataset.state = state;
+      const status = node.querySelector("[data-status]");
+      if (status && label) status.textContent = label;
+    }
+
+    function setExecPill(text, tone) {
+      const pill = $("execPill");
+      pill.textContent = text;
+      pill.dataset.tone = tone || "";
+    }
+
+    function selectNode(id) {
+      activeNode = id;
+      document.querySelectorAll(".node").forEach((n) => {
+        n.dataset.active = String(n.dataset.node === id);
+      });
+      document.querySelectorAll(".panel").forEach((p) => {
+        p.dataset.open = String(p.dataset.panel === id);
+      });
+      $("inspectorKind").textContent = NODE_META[id].kind;
+      $("inspectorTitle").textContent = NODE_META[id].title;
+    }
+
+    function portCenter(el, canvasRect) {
+      const r = el.getBoundingClientRect();
+      return {
+        x: r.left + r.width / 2 - canvasRect.left,
+        y: r.top + r.height / 2 - canvasRect.top
+      };
+    }
+
+    function drawEdges() {
+      const svg = $("edges");
+      const canvas = $("canvas");
+      const canvasRect = canvas.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${canvas.scrollWidth} ${canvas.scrollHeight}`);
+      svg.innerHTML = EDGE_PAIRS.map((pair, i) => {
+        const a = document.querySelector(`[data-port="${pair[0]}"]`);
+        const b = document.querySelector(`[data-port="${pair[1]}"]`);
+        if (!a || !b) return "";
+        const p1 = portCenter(a, canvasRect);
+        const p2 = portCenter(b, canvasRect);
+        const mid = (p1.x + p2.x) / 2;
+        const d = `M ${p1.x} ${p1.y} C ${mid} ${p1.y}, ${mid} ${p2.y}, ${p2.x} ${p2.y}`;
+        const cls = edgeState[i] === "active" ? "edge active"
+          : edgeState[i] === "blocked" ? "edge blocked"
+          : edgeState[i] === "done" ? "edge done" : "edge";
+        return `<path class="${cls}" d="${d}"></path>`;
+      }).join("");
     }
 
     function renderRows() {
@@ -157,7 +557,13 @@
       ).join("");
       checks = null;
       record = null;
+      edgeState = ["idle", "idle", "idle"];
+      setNodeState("frame", "done", "Configured");
+      setNodeState("reconcile", "idle", "Waiting");
+      setNodeState("verify", "idle", "Waiting");
+      setNodeState("decide", "idle", "Waiting");
       $("decision").disabled = true;
+      $("decision").value = "";
       $("makeHandoff").disabled = true;
       $("downloadJson").disabled = true;
       $("downloadText").disabled = true;
@@ -165,11 +571,13 @@
       $("handoff").value = "";
       $("decisionLabel").textContent = "";
       $("gate").dataset.blocked = "true";
-      $("gate").textContent = "Run and review the checks to begin.";
+      $("gate").textContent = "Select Verify, attest, then choose a decision.";
       $("checkSummary").textContent = "Checks are ready to run against the displayed synthetic fixtures.";
       $("scenarioHelp").textContent = f.key === "offset"
         ? "Totals may match while channels disagree. Implementation Truth surfaces the friction; Expert Truth decides the route."
         : "Data owner certifies the ledger. The workbench reconciles the briefing. The practice owner decides.";
+      setExecPill("Workflow idle", "warn");
+      drawEdges();
     }
 
     function runChecks() {
@@ -181,7 +589,6 @@
       const growth = prior === 0 ? 0 : Number((((ledger - prior) / prior) * 100).toFixed(1));
       const matchingEditions = f.briefingEdition === f.ledgerEdition;
       const balanced = mismatched.length === 0;
-      const capacityReviewRequired = Math.abs(growth) >= CAPACITY;
       checks = {
         summary: `${briefing} briefing units vs ${ledger} ledger units (${prior} prior week). Editions ${matchingEditions ? "match" : "differ"}${mismatched.length ? "; differences in " + mismatched.join(", ") : "; all channels match"}. Ledger volume changed ${growth}% week over week.`,
         totals: { priorWeek: prior, briefing, ledger },
@@ -190,22 +597,51 @@
         balanced,
         mismatchedChannels: mismatched,
         capacityThresholdPercent: CAPACITY,
-        capacityReviewRequired
+        capacityReviewRequired: Math.abs(growth) >= CAPACITY
       };
       $("checkSummary").textContent = checks.summary;
-      const blocked = !(checks.matchingEditions && $("attested").checked);
-      $("gate").dataset.blocked = String(blocked || (!checks.balanced && $("decision").value === "advance"));
-      $("gate").textContent = !checks.matchingEditions
-        ? "Blocked: source editions must match before Advance."
-        : !$("attested").checked
-          ? "Attest that you reviewed the evidence before deciding."
-          : !checks.balanced
-            ? "Channels disagree. Hold or Escalate is the coherent path even if totals match."
-            : checks.capacityReviewRequired
-              ? "Capacity review trigger is live. Proceed only with explicit rationale."
-              : "Checks clear for Captain decision.";
+      edgeState[0] = "done";
+      edgeState[1] = checks.balanced ? "done" : "blocked";
+      edgeState[2] = "idle";
+      setNodeState("reconcile", "done", checks.balanced ? "Matched" : "Friction found");
+      setNodeState("verify", "running", "Needs attestation");
+      setNodeState("decide", "idle", "Waiting");
       $("decision").disabled = !$("attested").checked;
       $("makeHandoff").disabled = !$("attested").checked;
+      updateGateMessage();
+      setExecPill(checks.balanced ? "Checks clear" : "Friction at Gate", checks.balanced ? "ok" : "warn");
+      selectNode("verify");
+      drawEdges();
+    }
+
+    function updateGateMessage() {
+      if (!checks) {
+        $("gate").dataset.blocked = "true";
+        $("gate").textContent = "Run Reconcile checks before deciding.";
+        return;
+      }
+      if (!$("attested").checked) {
+        $("gate").dataset.blocked = "true";
+        $("gate").textContent = "Attest on the Verify node before deciding.";
+        return;
+      }
+      if (!checks.matchingEditions) {
+        $("gate").dataset.blocked = "true";
+        $("gate").textContent = "Blocked: source editions must match before Advance.";
+        return;
+      }
+      if (!checks.balanced) {
+        $("gate").dataset.blocked = "true";
+        $("gate").textContent = "Channels disagree. Hold or Escalate is the coherent path even if totals match.";
+        return;
+      }
+      if (checks.capacityReviewRequired) {
+        $("gate").dataset.blocked = "false";
+        $("gate").textContent = "Capacity review trigger is live. Proceed only with explicit rationale.";
+        return;
+      }
+      $("gate").dataset.blocked = "false";
+      $("gate").textContent = "Checks clear for Captain decision.";
     }
 
     function buildRecord(decision) {
@@ -225,6 +661,10 @@
         runId: "HUB-" + f.key.toUpperCase() + "-" + Date.now(),
         revision: 1,
         synthetic: true,
+        workflow: {
+          shell: "connected-practice-n8n-like",
+          nodes: ["frame", "reconcile", "verify", "decide"]
+        },
         scenario: { key: f.key, name: f.name },
         brief: { question: $("question").value, audience: "Internal review" },
         source: {
@@ -256,6 +696,7 @@
       return [
         "Connected Practice handoff / Synthetic exercise",
         "Run: " + rec.runId + " · Revision " + rec.revision,
+        "Workflow shell: n8n-like canvas (teaching only)",
         "Case: " + rec.scenario.name,
         "Question: " + rec.brief.question,
         "Decision owner: " + rec.humanReview.owner,
@@ -275,11 +716,16 @@
       if (!decision) {
         $("gate").dataset.blocked = "true";
         $("gate").textContent = "Choose Advance, Hold, or Escalate.";
+        selectNode("decide");
         return;
       }
       if (decision === "advance" && (!checks.balanced || !checks.matchingEditions)) {
+        edgeState[2] = "blocked";
+        setNodeState("decide", "blocked", "Advance blocked");
         $("gate").dataset.blocked = "true";
         $("gate").textContent = "Advance is blocked while editions or channels disagree. Choose Hold or Escalate.";
+        setExecPill("Advance blocked at Gate", "warn");
+        drawEdges();
         return;
       }
       record = buildRecord(decision);
@@ -290,6 +736,12 @@
       $("gate").textContent = "Handoff ready. External follow-up remains with the human owner.";
       $("downloadJson").disabled = false;
       $("downloadText").disabled = false;
+      edgeState = ["done", checks.balanced ? "done" : "blocked", "done"];
+      setNodeState("verify", "done", "Attested");
+      setNodeState("decide", "done", record.decision.code);
+      setExecPill("Handoff ready", "ok");
+      selectNode("decide");
+      drawEdges();
     }
 
     function download(filename, text, type) {
@@ -302,16 +754,77 @@
       URL.revokeObjectURL(url);
     }
 
-    $("scenario").addEventListener("change", renderRows);
+    async function executeWorkflow() {
+      selectNode("frame");
+      setNodeState("frame", "running", "Starting");
+      edgeState = ["active", "idle", "idle"];
+      setExecPill("Executing…", "ok");
+      drawEdges();
+      await new Promise((r) => setTimeout(r, 280));
+      setNodeState("frame", "done", "Configured");
+      selectNode("reconcile");
+      setNodeState("reconcile", "running", "Running checks");
+      drawEdges();
+      await new Promise((r) => setTimeout(r, 280));
+      runChecks();
+      if (!$("attested").checked) {
+        setExecPill("Paused at Captain Gate", "warn");
+        return;
+      }
+      edgeState[1] = checks.balanced ? "active" : "blocked";
+      edgeState[2] = "active";
+      selectNode("decide");
+      drawEdges();
+      if (!$("decision").value) {
+        setExecPill("Choose a decision", "warn");
+        return;
+      }
+      prepareHandoff();
+    }
+
+    document.querySelectorAll(".node").forEach((node) => {
+      node.addEventListener("click", () => selectNode(node.dataset.node));
+      node.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectNode(node.dataset.node);
+        }
+      });
+    });
+
+    $("scenario").addEventListener("change", () => {
+      renderRows();
+      selectNode("frame");
+    });
     $("runChecks").addEventListener("click", runChecks);
-    $("attested").addEventListener("change", () => { if (checks) runChecks(); });
+    $("attested").addEventListener("change", () => {
+      if (checks) {
+        $("decision").disabled = !$("attested").checked;
+        $("makeHandoff").disabled = !$("attested").checked;
+        updateGateMessage();
+        if ($("attested").checked) {
+          setNodeState("verify", "done", "Attested");
+          setNodeState("decide", "running", "Awaiting decision");
+          edgeState[2] = "active";
+          selectNode("decide");
+          drawEdges();
+        } else {
+          setNodeState("verify", "running", "Needs attestation");
+          setNodeState("decide", "idle", "Waiting");
+          edgeState[2] = "idle";
+          drawEdges();
+        }
+      }
+    });
     $("reset").addEventListener("click", () => {
       $("attested").checked = false;
       $("rationale").value = "";
       $("owner").value = "";
       $("decision").value = "";
       renderRows();
+      selectNode("frame");
     });
+    $("executeFlow").addEventListener("click", () => { executeWorkflow(); });
     $("makeHandoff").addEventListener("click", prepareHandoff);
     $("downloadJson").addEventListener("click", () => {
       if (!record) return;
@@ -321,8 +834,11 @@
       if (!record) return;
       download(record.runId + "-handoff.txt", handoffText(record), "text/plain");
     });
+    window.addEventListener("resize", drawEdges);
 
     renderRows();
+    selectNode("frame");
+    requestAnimationFrame(drawEdges);
   </script>
 </body>
 </html>
