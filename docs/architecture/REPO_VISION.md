@@ -1,8 +1,9 @@
 # Spark-a-life repository vision
 
 **Status:** Proposal for Captain ratification  
-**Date:** 14 November 2026 (Asia/Singapore)  
-**Scope:** Revise, envision, and deliberate an implementable, future-proof, portable public hub
+**Date:** 14 November 2026 (Asia/Singapore); pathways addendum 4 December 2026  
+**Scope:** Revise, envision, and deliberate an implementable, future-proof, portable public hub  
+**Next moves:** Ranked value pathways and Continue/Revise/Stop tests live in [`VALUE_PATHWAYS.md`](VALUE_PATHWAYS.md).
 
 ## 1. Situation
 
