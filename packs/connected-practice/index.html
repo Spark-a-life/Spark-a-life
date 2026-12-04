@@ -738,11 +738,24 @@
       $("downloadText").disabled = false;
       edgeState = ["done", checks.balanced ? "done" : "blocked", "done"];
       setNodeState("verify", "done", "Attested");
-      setNodeState("decide", "done", record.decision.code);
+      setNodeState("decide", "done", record.decision.label);
       setExecPill("Handoff ready", "ok");
       selectNode("decide");
       drawEdges();
     }
+
+    $("decision").addEventListener("change", () => {
+      if (!checks || !$("attested").checked) return;
+      updateGateMessage();
+      if ($("decision").value === "advance" && (!checks.balanced || !checks.matchingEditions)) {
+        setNodeState("decide", "blocked", "Advance blocked");
+        edgeState[2] = "blocked";
+      } else if ($("decision").value) {
+        setNodeState("decide", "running", "Ready to hand off");
+        edgeState[2] = "active";
+      }
+      drawEdges();
+    });
 
     function download(filename, text, type) {
       const blob = new Blob([text], { type });
@@ -806,12 +819,16 @@
           setNodeState("verify", "done", "Attested");
           setNodeState("decide", "running", "Awaiting decision");
           edgeState[2] = "active";
+          setExecPill(checks.balanced ? "Choose a decision" : "Friction — Hold or Escalate", checks.balanced ? "ok" : "warn");
+          updateGateMessage();
           selectNode("decide");
           drawEdges();
         } else {
           setNodeState("verify", "running", "Needs attestation");
           setNodeState("decide", "idle", "Waiting");
           edgeState[2] = "idle";
+          setExecPill("Paused at Captain Gate", "warn");
+          updateGateMessage();
           drawEdges();
         }
       }
