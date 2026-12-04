@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "runId": "EAA-TEACH-ROUTINE-001",
+  "revision": 1,
+  "synthetic": true,
+  "scenario": {
+    "key": "routine",
+    "name": "Routine week"
+  },
+  "brief": {
+    "question": "Should the weekly sales briefing enter the internal review queue?",
+    "audience": "Internal review"
+  },
+  "source": {
+    "briefingEdition": "EAA-W42-v1",
+    "ledgerEdition": "EAA-W42-v1",
+    "units": "Units sold",
+    "channels": [
+      { "name": "Direct", "priorWeek": 50, "briefing": 54, "ledger": 54 },
+      { "name": "Partner", "priorWeek": 30, "briefing": 31, "ledger": 31 },
+      { "name": "Online", "priorWeek": 20, "briefing": 21, "ledger": 21 }
+    ]
+  },
+  "notes": "Teaching fixture only. Totals match; editions match; growth under capacity threshold."
+}
