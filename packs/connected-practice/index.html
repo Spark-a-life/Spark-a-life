@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connected Practice | Spark-a-life pack</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142c26;
+      --muted: #415c53;
+      --paper: #f4f4eb;
+      --card: #fffefa;
+      --line: #ccd6ca;
+      --accent: #0d614d;
+      --warn: #a14817;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 Georgia, "Times New Roman", serif; }
+    header, main { width: min(72rem, 100% - 2rem); margin: auto; }
+    header { padding: 2.5rem 0 1rem; }
+    h1 { font: normal clamp(2rem, 5vw, 3.4rem)/1.1 "Iowan Old Style", Palatino, Georgia, serif; letter-spacing: -0.03em; margin: 0.2rem 0; }
+    h2 { font-size: 1.2rem; margin: 0 0 0.6rem; }
+    .eyebrow { color: var(--accent); font: 700 0.72rem/1 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+    .intro { max-width: 40rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 2.5rem; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.1rem 1.2rem; }
+    label { display: block; margin: 0.7rem 0 0.25rem; font: 650 0.95rem/1.3 system-ui, sans-serif; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea { width: 100%; border: 1px solid #80978b; border-radius: 0.35rem; background: #fff; padding: 0.5rem 0.65rem; color: var(--ink); }
+    textarea { min-height: 4.5rem; resize: vertical; }
+    button { padding: 0.55rem 0.85rem; border: 1px solid var(--accent); border-radius: 0.35rem; background: var(--accent); color: #fff; cursor: pointer; font-family: system-ui, sans-serif; }
+    button.secondary { background: transparent; color: var(--accent); }
+    button:disabled { opacity: 0.45; cursor: default; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+    .check { display: flex; gap: 0.55rem; align-items: baseline; margin: 0.8rem 0; font-family: system-ui, sans-serif; font-size: 0.92rem; }
+    table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; text-align: left; font-family: system-ui, sans-serif; font-size: 0.92rem; }
+    th, td { padding: 0.35rem 0.45rem; border-bottom: 1px solid var(--line); }
+    .result { font: 700 1rem/1.3 system-ui, sans-serif; margin: 0.6rem 0; }
+    .callout { border-left: 3px solid var(--accent); padding: 0.55rem 0.8rem; background: #edf3ec; margin-top: 0.8rem; font-family: system-ui, sans-serif; font-size: 0.92rem; }
+    .callout[data-blocked="true"] { border-color: var(--warn); background: #f8eee4; }
+    #pack, #handoff { min-height: 8rem; font-family: ui-monospace, monospace; font-size: 0.84rem; }
+    .help { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.88rem; }
+    footer { width: min(72rem, 100% - 2rem); margin: 0 auto 2.5rem; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.82rem; }
+    @media (max-width: 48rem) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Spark-a-life portable pack · teaching only</p>
+    <h1>Connected Practice</h1>
+    <p class="intro">Reconcile synthetic evidence, attest as decision owner, then Advance, Hold, or Escalate. Browser checks are Implementation Truth. Your attestation is Expert Truth. Nothing here authorises external send.</p>
+  </header>
+  <main class="grid">
+    <section>
+      <h2>01 / Frame</h2>
+      <label for="scenario">Scenario</label>
+      <select id="scenario">
+        <option value="routine">Routine week · matched evidence</option>
+        <option value="offset">Exception · matching totals, different channels</option>
+      </select>
+      <p class="help" id="scenarioHelp">Data owner certifies the ledger. The workbench reconciles the briefing. The practice owner decides. The next reviewer receives the handoff.</p>
+      <label for="question">Decision question</label>
+      <input id="question" value="Should the weekly sales briefing enter the internal review queue?">
+    </section>
+    <section>
+      <h2>02 / Reconcile</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Channel</th><th>Prior week</th><th>Briefing</th><th>Ledger</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" id="runChecks">Run checks</button>
+        <button type="button" id="reset" class="secondary">Reset</button>
+      </div>
+      <p class="help" id="checkSummary">Checks are ready to run against the displayed synthetic fixtures.</p>
+    </section>
+    <section>
+      <h2>03 / Verify</h2>
+      <p class="help">Advance requires matching source editions and channel totals. A week-over-week ledger change of 25% or more triggers capacity review even when the briefing reconciles. Offset channels must Hold even if totals match.</p>
+      <label for="owner">Decision owner</label>
+      <input id="owner" placeholder="Practice owner">
+      <div class="check">
+        <input type="checkbox" id="attested">
+        <label for="attested" style="margin:0">I reviewed the displayed evidence and checks for this scenario.</label>
+      </div>
+      <label for="rationale">Decision rationale</label>
+      <textarea id="rationale" placeholder="Why Advance, Hold, or Escalate?"></textarea>
+    </section>
+    <section>
+      <h2>04 / Decide</h2>
+      <label for="decision">Decision</label>
+      <select id="decision" disabled>
+        <option value="">Choose a decision</option>
+        <option value="advance">Advance to internal review</option>
+        <option value="hold">Hold for correction</option>
+        <option value="escalate">Escalate for review</option>
+      </select>
+      <div class="actions">
+        <button type="button" id="makeHandoff" disabled>Prepare handoff</button>
+        <button type="button" id="downloadJson" class="secondary" disabled>Download JSON</button>
+        <button type="button" id="downloadText" class="secondary" disabled>Download handoff</button>
+      </div>
+      <div class="callout" id="gate" data-blocked="true">Run and review the checks to begin.</div>
+      <p class="result" id="decisionLabel"></p>
+      <label for="handoff">Handoff preview</label>
+      <textarea id="handoff" readonly></textarea>
+      <label for="pack">JSON record</label>
+      <textarea id="pack" readonly></textarea>
+    </section>
+  </main>
+  <footer>
+    <p>Truth boundary: reconciliation ≠ approval. External follow-up stays pending with the assigned human. Fixtures are synthetic. Continue if Advance needs matched editions and Hold fires on channel offsets. Revise if UI invites auto-dispatch. Stop if real ledger or personal data is loaded.</p>
+  </footer>
+  <script>
+    const FIXTURES = {
+      routine: {
+        key: "routine",
+        name: "Routine week",
+        briefingEdition: "EAA-W42-v1",
+        ledgerEdition: "EAA-W42-v1",
+        channels: [
+          { name: "Direct", priorWeek: 50, briefing: 54, ledger: 54 },
+          { name: "Partner", priorWeek: 30, briefing: 31, ledger: 31 },
+          { name: "Online", priorWeek: 20, briefing: 21, ledger: 21 }
+        ]
+      },
+      offset: {
+        key: "offset",
+        name: "Offsetting channel differences",
+        briefingEdition: "EAA-W42-v1",
+        ledgerEdition: "EAA-W42-v1",
+        channels: [
+          { name: "Direct", priorWeek: 50, briefing: 54, ledger: 56 },
+          { name: "Partner", priorWeek: 30, briefing: 31, ledger: 29 },
+          { name: "Online", priorWeek: 20, briefing: 21, ledger: 21 }
+        ]
+      }
+    };
+
+    const CAPACITY = 25;
+    let checks = null;
+    let record = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function fixture() {
+      return FIXTURES[$("scenario").value];
+    }
+
+    function renderRows() {
+      const f = fixture();
+      $("rows").innerHTML = f.channels.map((c) =>
+        `<tr><td>${c.name}</td><td>${c.priorWeek}</td><td>${c.briefing}</td><td>${c.ledger}</td></tr>`
+      ).join("");
+      checks = null;
+      record = null;
+      $("decision").disabled = true;
+      $("makeHandoff").disabled = true;
+      $("downloadJson").disabled = true;
+      $("downloadText").disabled = true;
+      $("pack").value = "";
+      $("handoff").value = "";
+      $("decisionLabel").textContent = "";
+      $("gate").dataset.blocked = "true";
+      $("gate").textContent = "Run and review the checks to begin.";
+      $("checkSummary").textContent = "Checks are ready to run against the displayed synthetic fixtures.";
+      $("scenarioHelp").textContent = f.key === "offset"
+        ? "Totals may match while channels disagree. Implementation Truth surfaces the friction; Expert Truth decides the route."
+        : "Data owner certifies the ledger. The workbench reconciles the briefing. The practice owner decides.";
+    }
+
+    function runChecks() {
+      const f = fixture();
+      const prior = f.channels.reduce((s, c) => s + c.priorWeek, 0);
+      const briefing = f.channels.reduce((s, c) => s + c.briefing, 0);
+      const ledger = f.channels.reduce((s, c) => s + c.ledger, 0);
+      const mismatched = f.channels.filter((c) => c.briefing !== c.ledger).map((c) => c.name);
+      const growth = prior === 0 ? 0 : Number((((ledger - prior) / prior) * 100).toFixed(1));
+      const matchingEditions = f.briefingEdition === f.ledgerEdition;
+      const balanced = mismatched.length === 0;
+      const capacityReviewRequired = Math.abs(growth) >= CAPACITY;
+      checks = {
+        summary: `${briefing} briefing units vs ${ledger} ledger units (${prior} prior week). Editions ${matchingEditions ? "match" : "differ"}${mismatched.length ? "; differences in " + mismatched.join(", ") : "; all channels match"}. Ledger volume changed ${growth}% week over week.`,
+        totals: { priorWeek: prior, briefing, ledger },
+        growthPercent: growth,
+        matchingEditions,
+        balanced,
+        mismatchedChannels: mismatched,
+        capacityThresholdPercent: CAPACITY,
+        capacityReviewRequired
+      };
+      $("checkSummary").textContent = checks.summary;
+      const blocked = !(checks.matchingEditions && $("attested").checked);
+      $("gate").dataset.blocked = String(blocked || (!checks.balanced && $("decision").value === "advance"));
+      $("gate").textContent = !checks.matchingEditions
+        ? "Blocked: source editions must match before Advance."
+        : !$("attested").checked
+          ? "Attest that you reviewed the evidence before deciding."
+          : !checks.balanced
+            ? "Channels disagree. Hold or Escalate is the coherent path even if totals match."
+            : checks.capacityReviewRequired
+              ? "Capacity review trigger is live. Proceed only with explicit rationale."
+              : "Checks clear for Captain decision.";
+      $("decision").disabled = !$("attested").checked;
+      $("makeHandoff").disabled = !$("attested").checked;
+    }
+
+    function buildRecord(decision) {
+      const f = fixture();
+      const labels = {
+        advance: "Advance to internal review",
+        hold: "Hold for correction",
+        escalate: "Escalate for review"
+      };
+      const next = {
+        advance: "Practice owner: place the exact reviewed edition in the internal queue. Assigned reviewer: record the outcome and reopen if source evidence changes.",
+        hold: "Data owner: reconcile the corrected ledger and regenerate the briefing. Practice owner: rerun checks on the new edition before advancing.",
+        escalate: "Named reviewer: inspect the conflicting channels and capacity trigger; return a Hold or Advance with rationale."
+      };
+      return {
+        schemaVersion: 1,
+        runId: "HUB-" + f.key.toUpperCase() + "-" + Date.now(),
+        revision: 1,
+        synthetic: true,
+        scenario: { key: f.key, name: f.name },
+        brief: { question: $("question").value, audience: "Internal review" },
+        source: {
+          briefingEdition: f.briefingEdition,
+          ledgerEdition: f.ledgerEdition,
+          units: "Units sold",
+          channels: f.channels
+        },
+        executedChecks: checks,
+        humanReview: { owner: $("owner").value || "Practice owner", attested: $("attested").checked },
+        decision: {
+          code: decision,
+          label: labels[decision],
+          rationale: $("rationale").value || (decision === "hold"
+            ? "Route the case to the role named in the check results."
+            : "Evidence reviewed by the named decision owner.")
+        },
+        nextAction: next[decision],
+        unknowns: ["External follow-up outcome is pending with the assigned human."],
+        executionStatus: {
+          reconciliation: "executed_in_browser",
+          externalFollowUp: "pending",
+          aiDraft: "not_executed_by_workbench"
+        }
+      };
+    }
+
+    function handoffText(rec) {
+      return [
+        "Connected Practice handoff / Synthetic exercise",
+        "Run: " + rec.runId + " · Revision " + rec.revision,
+        "Case: " + rec.scenario.name,
+        "Question: " + rec.brief.question,
+        "Decision owner: " + rec.humanReview.owner,
+        "Source: briefing " + rec.source.briefingEdition + "; ledger " + rec.source.ledgerEdition,
+        "Executed checks: " + rec.executedChecks.summary,
+        "Human review: evidence reviewed by the named decision owner.",
+        "Decision: " + rec.decision.label,
+        "Rationale: " + rec.decision.rationale,
+        "Next action: " + rec.nextAction,
+        "External execution: pending with the assigned human."
+      ].join("\n");
+    }
+
+    function prepareHandoff() {
+      if (!checks || !$("attested").checked) return;
+      const decision = $("decision").value;
+      if (!decision) {
+        $("gate").dataset.blocked = "true";
+        $("gate").textContent = "Choose Advance, Hold, or Escalate.";
+        return;
+      }
+      if (decision === "advance" && (!checks.balanced || !checks.matchingEditions)) {
+        $("gate").dataset.blocked = "true";
+        $("gate").textContent = "Advance is blocked while editions or channels disagree. Choose Hold or Escalate.";
+        return;
+      }
+      record = buildRecord(decision);
+      $("pack").value = JSON.stringify(record, null, 2);
+      $("handoff").value = handoffText(record);
+      $("decisionLabel").textContent = record.decision.label;
+      $("gate").dataset.blocked = "false";
+      $("gate").textContent = "Handoff ready. External follow-up remains with the human owner.";
+      $("downloadJson").disabled = false;
+      $("downloadText").disabled = false;
+    }
+
+    function download(filename, text, type) {
+      const blob = new Blob([text], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    $("scenario").addEventListener("change", renderRows);
+    $("runChecks").addEventListener("click", runChecks);
+    $("attested").addEventListener("change", () => { if (checks) runChecks(); });
+    $("reset").addEventListener("click", () => {
+      $("attested").checked = false;
+      $("rationale").value = "";
+      $("owner").value = "";
+      $("decision").value = "";
+      renderRows();
+    });
+    $("makeHandoff").addEventListener("click", prepareHandoff);
+    $("downloadJson").addEventListener("click", () => {
+      if (!record) return;
+      download(record.runId + ".json", JSON.stringify(record, null, 2), "application/json");
+    });
+    $("downloadText").addEventListener("click", () => {
+      if (!record) return;
+      download(record.runId + "-handoff.txt", handoffText(record), "text/plain");
+    });
+
+    renderRows();
+  </script>
+</body>
+</html>
