@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hub": "Spark-a-life/Spark-a-life",
-  "revision": "2026-12-04",
+  "revision": "2026-12-04-local-n8n",
   "status": "M1_PACKS_POPULATED",
   "pathway": "P1_CREDIBILITY_THEN_P2_PORTABLE_PRACTICE",
   "doctrine": "AI proposes. Evidence informs. Captains verify. Humans decide.",
@@ -10,12 +10,13 @@
       "id": "connected-practice",
       "path": "packs/connected-practice",
       "role": "decision_demo",
-      "runtime": "static HTML + JSON fixtures",
+      "runtime": "static HTML + local n8n (Node 24+)",
       "populationStatus": "populated",
-      "version": "hub-0.2.0",
-      "sha256": "8cdbd0dd6fc3b68a2bd2973232631699efd83a0b28981957741d4e80cc1c82aa",
+      "version": "hub-0.3.0",
+      "sha256": "e01a5005d2118861959866143dc6813a0cc718cebe9d7c9718c378d937264f54",
       "admission": "TEACHING_GO",
-      "sequence": "B2"
+      "sequence": "B2",
+      "notes": "Local n8n runtime + Gate Wait/webhook; teaching only; REA is not the runtime"
     },
     {
       "id": "solve-saap",

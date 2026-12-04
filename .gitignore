@@ -1,2 +1,5 @@
 work/
 packs/grounded-pilot/work/
+packs/connected-practice/runtime/node_modules/
+packs/connected-practice/runtime/.n8n-data/
+

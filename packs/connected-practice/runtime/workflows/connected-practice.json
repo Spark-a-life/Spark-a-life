@@ -1,0 +1,96 @@
+{
+  "name": "Connected Practice Gate",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "connected-practice",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "frame-webhook",
+      "name": "Frame Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300],
+      "webhookId": "connected-practice-frame"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body || $json;\nconst scenarios = {\n  routine: { key: 'routine', name: 'Routine week', briefingEdition: 'EAA-W42-v1', ledgerEdition: 'EAA-W42-v1', channels: [\n    { name: 'Direct', priorWeek: 50, briefing: 54, ledger: 54 },\n    { name: 'Partner', priorWeek: 30, briefing: 31, ledger: 31 },\n    { name: 'Online', priorWeek: 20, briefing: 21, ledger: 21 }\n  ]},\n  offset: { key: 'offset', name: 'Offsetting channel differences', briefingEdition: 'EAA-W42-v1', ledgerEdition: 'EAA-W42-v1', channels: [\n    { name: 'Direct', priorWeek: 50, briefing: 54, ledger: 56 },\n    { name: 'Partner', priorWeek: 30, briefing: 31, ledger: 29 },\n    { name: 'Online', priorWeek: 20, briefing: 21, ledger: 21 }\n  ]}\n};\nconst key = body.scenario || 'routine';\nconst scenario = body.scenarioData || scenarios[key];\nif (!scenario) throw new Error('Unknown scenario');\nconst priorWeek = scenario.channels.reduce((s,c)=>s+c.priorWeek,0);\nconst briefing = scenario.channels.reduce((s,c)=>s+c.briefing,0);\nconst ledger = scenario.channels.reduce((s,c)=>s+c.ledger,0);\nconst mismatchedChannels = scenario.channels.filter(c=>c.briefing!==c.ledger).map(c=>c.name);\nconst growthPercent = priorWeek===0?0:Number((((ledger-priorWeek)/priorWeek)*100).toFixed(1));\nconst matchingEditions = scenario.briefingEdition===scenario.ledgerEdition;\nconst balanced = mismatchedChannels.length===0;\nconst checks = {\n  summary: `${briefing} briefing units vs ${ledger} ledger units (${priorWeek} prior week). Editions ${matchingEditions?'match':'differ'}${mismatchedChannels.length?'; differences in '+mismatchedChannels.join(', '):'; all channels match'}. Ledger volume changed ${growthPercent}% week over week.`,\n  totals: { priorWeek, briefing, ledger },\n  growthPercent, matchingEditions, balanced, mismatchedChannels,\n  capacityThresholdPercent: 25,\n  capacityReviewRequired: Math.abs(growthPercent) >= 25\n};\nreturn [{\n  json: {\n    question: body.question || 'Should the weekly sales briefing enter the internal review queue?',\n    scenario,\n    checks,\n    recommended: balanced && matchingEditions ? 'advance' : 'hold',\n    teachingOnly: true,\n    sideEffectsDisabled: true\n  }\n}];"
+      },
+      "id": "reconcile-code",
+      "name": "Reconcile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "responseMode": "onReceived",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "id": "captain-wait",
+      "name": "Captain Gate Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [780, 300],
+      "webhookId": "connected-practice-captain"
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('Reconcile').item.json;\nconst resume = $json.body || $json;\nconst attested = Boolean(resume.attested);\nconst decision = resume.decision;\nconst owner = resume.owner || 'Practice owner';\nconst rationale = resume.rationale || '';\nif (!attested) {\n  return [{ json: { ok: false, code: 'blocked', label: 'Blocked — attestation required', reason: 'Captain Gate requires attestation.', prev } }];\n}\nif (decision === 'advance' && (!prev.checks.balanced || !prev.checks.matchingEditions)) {\n  return [{ json: { ok: false, code: 'blocked', label: 'Advance blocked', reason: 'Advance is blocked while editions or channels disagree. Choose Hold or Escalate.', prev } }];\n}\nif (!['advance','hold','escalate'].includes(decision)) {\n  return [{ json: { ok: false, code: 'blocked', label: 'Blocked — choose a decision', reason: 'Decision must be advance, hold, or escalate.', prev } }];\n}\nconst labels = { advance: 'Advance to internal review', hold: 'Hold for correction', escalate: 'Escalate for review' };\nconst nextAction = {\n  advance: 'Practice owner: place the exact reviewed edition in the internal queue.',\n  hold: 'Data owner: reconcile the corrected ledger and regenerate the briefing.',\n  escalate: 'Named reviewer: inspect conflicting channels; return Hold or Advance.'\n};\nconst record = {\n  schemaVersion: 1,\n  runId: `HUB-${prev.scenario.key.toUpperCase()}-${Date.now()}`,\n  revision: 1,\n  synthetic: true,\n  workflow: { shell: 'connected-practice-n8n', nodes: ['frame','reconcile','verify','decide'], runtime: 'n8n-local' },\n  scenario: { key: prev.scenario.key, name: prev.scenario.name },\n  brief: { question: prev.question, audience: 'Internal review' },\n  source: {\n    briefingEdition: prev.scenario.briefingEdition,\n    ledgerEdition: prev.scenario.ledgerEdition,\n    units: 'Units sold',\n    channels: prev.scenario.channels\n  },\n  executedChecks: prev.checks,\n  humanReview: { owner, attested: true },\n  decision: { code: decision, label: labels[decision], rationale: rationale || (decision==='hold'?'Route the case to the role named in the check results.':'Evidence reviewed by the named decision owner.') },\n  nextAction: nextAction[decision],\n  unknowns: ['External follow-up outcome is pending with the assigned human.'],\n  executionStatus: {\n    reconciliation: 'executed_in_n8n',\n    externalFollowUp: 'pending',\n    aiDraft: 'not_executed_by_workbench',\n    n8nSideEffects: 'disabled_in_shipped_workflow'\n  }\n};\nreturn [{ json: { ok: true, code: decision, label: labels[decision], record, prev } }];"
+      },
+      "id": "decide-code",
+      "name": "Decide",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1040, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "respond",
+      "name": "Respond Handoff",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1300, 300]
+    }
+  ],
+  "connections": {
+    "Frame Webhook": {
+      "main": [[{ "node": "Reconcile", "type": "main", "index": 0 }]]
+    },
+    "Reconcile": {
+      "main": [[{ "node": "Captain Gate Wait", "type": "main", "index": 0 }]]
+    },
+    "Captain Gate Wait": {
+      "main": [[{ "node": "Decide", "type": "main", "index": 0 }]]
+    },
+    "Decide": {
+      "main": [[{ "node": "Respond Handoff", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "spark-a-life-connected-practice-local"
+  },
+  "tags": [
+    {
+      "name": "spark-a-life"
+    },
+    {
+      "name": "teaching-only"
+    }
+  ]
+}
